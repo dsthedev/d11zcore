@@ -5,3 +5,5 @@
  * Version: 0.1.0
  * Author: d11z
  */
+
+require_once plugin_dir_path(__FILE__) . 'config/acfpro.php';

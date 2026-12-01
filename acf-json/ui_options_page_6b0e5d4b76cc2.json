@@ -1,0 +1,26 @@
+{
+    "key": "ui_options_page_6b0e5d4b76cc2",
+    "title": "Core Options",
+    "active": true,
+    "menu_order": 0,
+    "page_title": "Core Options",
+    "menu_slug": "d11zcoreoptions",
+    "parent_slug": "none",
+    "advanced_configuration": 1,
+    "icon_url": "",
+    "menu_title": "Core Options",
+    "position": 999,
+    "redirect": 0,
+    "description": "Core options shared throughout the custom plugin and themes developed by d11z.",
+    "menu_icon": {
+        "type": "dashicons",
+        "value": "dashicons-laptop"
+    },
+    "update_button": "Save Options",
+    "updated_message": "Options Saved",
+    "capability": "manage_options",
+    "data_storage": "options",
+    "post_id": "",
+    "autoload": 1,
+    "modified": 1796105053
+}

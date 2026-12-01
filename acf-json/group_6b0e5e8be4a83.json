@@ -1,0 +1,49 @@
+{
+    "key": "group_6b0e5e8be4a83",
+    "title": "d11z Core Options",
+    "fields": [
+        {
+            "key": "field_6b0e5e8cc1a9d",
+            "label": "Developer Mode",
+            "name": "d11z_developer_mode",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Enable developer mode to show custom tools on the front end to assist in custom plugin \/ theme development. Only works for logged in administrators.",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "d11zcoreoptions"
+            }
+        ]
+    ],
+    "menu_order": 99,
+    "position": "side",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "field",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "enable_acf_abilities": 1,
+    "ai_description": "",
+    "modified": 1796105094
+}
