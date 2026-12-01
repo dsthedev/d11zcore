@@ -1,9 +1,11 @@
 <?php
 
+// Label the FAQ title field as a question in the editor.
 add_filter('enter_title_here', function ($placeholder, $post) {
     return $post->post_type === 'd11z_faq' ? 'Enter question (title)' : $placeholder;
 }, 10, 2);
 
+// Rename the title column and add an answer column to the FAQ list.
 add_filter('manage_d11z_faq_posts_columns', function ($columns) {
     $result = [];
 
@@ -18,6 +20,7 @@ add_filter('manage_d11z_faq_posts_columns', function ($columns) {
     return $result;
 });
 
+// Display answers and provide raw content for authorized Quick Edit users.
 add_action('manage_d11z_faq_posts_custom_column', function ($column, $post_id) {
     if ($column === 'answer') {
         echo wp_kses_post(wpautop(get_post_field('post_content', $post_id)));
@@ -30,6 +33,7 @@ add_action('manage_d11z_faq_posts_custom_column', function ($column, $post_id) {
     }
 }, 10, 2);
 
+// Add an answer textarea to FAQ Quick Edit.
 add_action('quick_edit_custom_box', function ($column, $post_type) {
     if ($column !== 'answer' || $post_type !== 'd11z_faq') {
         return;
@@ -44,6 +48,7 @@ add_action('quick_edit_custom_box', function ($column, $post_type) {
     </fieldset>';
 }, 10, 2);
 
+// Validate and save changed answers through WordPress's post sanitization.
 add_filter('wp_insert_post_data', function ($data, $postarr, $unsanitized_postarr, $update) {
     if (!$update || $data['post_type'] !== 'd11z_faq' || !wp_doing_ajax()
         || !isset($_POST['action'], $_POST['d11z_faq_answer'])
@@ -67,6 +72,7 @@ add_filter('wp_insert_post_data', function ($data, $postarr, $unsanitized_postar
     return $data;
 }, 10, 4);
 
+// Keep FAQ Quick Edit focused on the question and answer.
 add_action('admin_head-edit.php', function () {
     $screen = get_current_screen();
 
@@ -94,6 +100,7 @@ add_action('admin_head-edit.php', function () {
     </style>';
 });
 
+// Populate Quick Edit answers and report failed save requests.
 add_action('admin_footer-edit.php', function () {
     $screen = get_current_screen();
 
