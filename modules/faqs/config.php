@@ -52,6 +52,10 @@ add_filter('wp_insert_post_data', function ($data, $postarr, $unsanitized_postar
     }
 
     $post_id = (int) $postarr['ID'];
+    if (!isset($_POST['post_ID']) || !is_scalar($_POST['post_ID']) || (int) $_POST['post_ID'] !== $post_id) {
+        return $data;
+    }
+
     if (!is_string($_POST['d11z_faq_answer'])
         || !isset($_POST['_inline_edit']) || !is_string($_POST['_inline_edit'])
         || !wp_verify_nonce(wp_unslash($_POST['_inline_edit']), 'inlineeditnonce')
@@ -125,6 +129,25 @@ add_action('admin_footer-edit.php', function () {
                 textarea.addEventListener("input", () => {
                     textarea.name = "d11z_faq_answer";
                 });
+            });
+
+            jQuery(document).ajaxError((event, xhr, settings) => {
+                if (typeof settings.data !== "string") return;
+                const params = new URLSearchParams(settings.data);
+                if (params.get("action") !== "inline-save" || params.get("post_type") !== "d11z_faq") return;
+
+                const editor = document.getElementById("edit-" + params.get("post_ID"));
+                if (!editor) return;
+
+                const notice = editor.querySelector(".inline-edit-save .notice-error");
+                if (!notice) return;
+                const message = xhr.status === 403
+                    ? "Unable to save. Check your permissions and reload the page."
+                    : "Unable to save changes. Please try again.";
+                notice.querySelector(".error").textContent = message;
+                notice.classList.remove("hidden");
+                jQuery("table.widefat .spinner").removeClass("is-active");
+                if (window.wp && wp.a11y) wp.a11y.speak(message);
             });
         })();
     </script>';

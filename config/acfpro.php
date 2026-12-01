@@ -22,7 +22,7 @@ foreach (array_merge(...array_values($acf_items)) as $key) {
     add_filter("acf/settings/save_json/key={$key}", 'd11zcore_acf_json_path');
 }
 
-add_filter('acf/settings/save_json', 'd11zcore_acf_json_path');
+// add_filter('acf/settings/save_json', 'd11zcore_acf_json_path');
 
 add_filter('acf/settings/load_json', function ($paths) {
     $paths[] = d11zcore_acf_json_path('');
